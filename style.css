@@ -1,0 +1,98 @@
+/* Reset mặc định */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-color: #080808; /* Màu nền đen như trong ảnh */
+    --text-primary: #f0f0f0;
+    --text-secondary: #888;
+    --font-heading: 'Playfair Display', serif; /* Font có chân */
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* Layout chung */
+.container {
+    max-width: 1000px; /* Giới hạn chiều rộng để giống phong cách tạp chí */
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+img { width: 100%; display: block; object-fit: cover; }
+
+/* Typography */
+h3, h4 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 1px; }
+h2.big-title { font-family: var(--font-heading); font-size: 4rem; line-height: 1.1; margin-bottom: 30px; }
+.mt-5 { margin-top: 40px; }
+
+/* 1. Hero Section */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Chia cột: trái nhỏ, phải to */
+    gap: 40px;
+    align-items: start;
+}
+
+.artist-card {
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+.avatar { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; }
+
+.artist-name { text-align: right; margin-top: 10px; font-size: 0.9rem; letter-spacing: 2px; }
+
+/* 2. Info Section */
+.info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+.exhibition-list { list-style: none; color: var(--text-secondary); }
+.exhibition-list li { margin-bottom: 10px; border-bottom: 1px solid #222; padding-bottom: 5px; }
+
+/* 3. Gallery List (Phần 01, 02, 03) */
+.gallery-item {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 2fr; /* Số - Ảnh - Chữ */
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 60px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 40px;
+}
+
+.number {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: #333; /* Màu số chìm xuống */
+}
+
+.details h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.details p { color: var(--text-secondary); font-style: italic; }
+
+/* 4. Contact */
+.contact-section { border-top: 1px solid #333; }
+.contact-info { display: flex; gap: 30px; align-items: flex-end; }
+.contact-details { font-family: var(--font-body); letter-spacing: 1px; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero-grid, .info-section, .gallery-item, .contact-info {
+        grid-template-columns: 1fr; /* Chuyển hết về 1 cột */
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .hero-grid { flex-direction: column-reverse; /* Đảo ảnh lên trên text trên mobile */ }
+    
+    .big-title { font-size: 2.5rem; }
+    
+    .gallery-item { align-items: flex-start; }
+    .number { font-size: 2rem; margin-bottom: 10px; }
+}
